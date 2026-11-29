@@ -8,14 +8,14 @@
   :root {
     --bg: #faf8f5; --card: #ffffff; --text: #222; --sub: #666; --line: #e6e1da;
     --accent: #7a5c3e; --accent-bg: #f1e9df; --safe: #8a5a00; --safe-bg: #fff4dc;
-    --why: #2f5d50; --why-bg: #e8f2ee;
+    --why: #2f5d50;
     color-scheme: light dark;
   }
   @media (prefers-color-scheme: dark) {
     :root {
       --bg: #1b1a18; --card: #262422; --text: #eee; --sub: #aaa; --line: #3a3733;
       --accent: #e0b98f; --accent-bg: #3a3128; --safe: #f2c36b; --safe-bg: #3a3020;
-      --why: #9fd6c4; --why-bg: #22332d;
+      --why: #9fd6c4;
     }
   }
   * { box-sizing: border-box; }
@@ -57,6 +57,9 @@
   #v3:focus-visible ~ nav label[for="v3"] { outline: 2px solid var(--accent); outline-offset: 2px; }
   #v2:checked ~ .wrap .why { display: none; }
   #v3:checked ~ .wrap .why, #v3:checked ~ .wrap .cue { display: none; }
+  #v3:checked ~ .wrap .card h3 { font-size: 24px; }
+  #v3:checked ~ .wrap .sub h4 { font-size: 22px; }
+  #v3:checked ~ .wrap .meta { font-size: 19px; color: var(--text); }
   .mode-note { font-size: 15px; color: var(--sub); margin: 10px 0 0; }
   .mode-note span { display: none; }
   #v1:checked ~ .wrap .mode-note .m1,
@@ -73,7 +76,7 @@
   .meta { color: var(--sub); font-size: 17px; margin: 4px 0 0; }
   .meta b { color: var(--text); font-weight: 600; }
   .safe { background: var(--safe-bg); color: var(--safe); border-radius: 10px; padding: 8px 12px; margin: 10px 0 0; font-size: 17px; }
-  .why { background: var(--why-bg); border-radius: 10px; padding: 8px 12px; margin: 10px 0 0; font-size: 17px; }
+  .why { margin: 10px 0 0; font-size: 17px; }
   .why::before { content: "왜 "; font-weight: 700; color: var(--why); }
   .cue { margin: 10px 0 0; font-size: 17px; }
   .cue .label { font-weight: 700; color: var(--accent); display: block; margin-bottom: 2px; }
@@ -86,12 +89,13 @@
   }
   .vid a::before { content: "▶"; position: absolute; left: 12px; color: var(--accent); }
   .vid a .dur { color: var(--sub); font-size: 15px; }
-  .vid .vnote { font-size: 15px; color: var(--sub); margin: 0 2px; }
+  .vid .vnote { order: -1; font-size: 15px; color: var(--sub); margin: 0 2px; }
   .vid .none { font-size: 15px; color: var(--sub); margin: 0; padding: 0 2px; }
 
   .sub { border-top: 1px solid var(--line); margin-top: 12px; padding-top: 12px; }
   .sub h4 { font-size: 18px; line-height: 1.35; margin: 0; }
   .order { font-size: 17px; margin: 8px 0 0; font-weight: 600; }
+  .card .order { position: sticky; top: 66px; z-index: 5; background: var(--card); margin: 8px -16px 0; padding: 6px 16px; border-bottom: 1px solid var(--line); font-size: 15px; line-height: 1.45; }
 
   footer { color: var(--sub); font-size: 15px; margin-top: 24px; }
   footer a { color: var(--accent); }
